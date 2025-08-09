@@ -1,0 +1,31 @@
+<sukiUi:SukiWindow xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:sukiUi="clr-namespace:SukiUI.Controls;assembly=SukiUI"
+                   xmlns:vm="using:TextButtonTest.ViewModels"
+                   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                   mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+                   x:Class="TextButtonTest.Views.MainWindow"
+                   x:DataType="vm:MainWindowViewModel"
+                   Icon="/Assets/avalonia-logo.ico"
+                   Title="TextButtonTest">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <sukiUi:GlassCard Margin="40" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <sukiUi:GroupBox Header="{Binding Greeting}">
+            <StackPanel Spacing="20" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
+                    <TextBox HorizontalAlignment="Stretch"></TextBox>
+                    <Button Content="OK"></Button>
+                </StackPanel>
+                <Grid ColumnDefinitions="*, Auto">
+                    <TextBox Grid.Column="0" />
+                    <Button Grid.Column="1" Content="OK" />
+                </Grid>
+            </StackPanel>
+        </sukiUi:GroupBox>
+    </sukiUi:GlassCard>
+</sukiUi:SukiWindow>
